@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche nutrition ZFC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">Zero Family Clinic<small>Service de nutrition · évaluation en ambulatoire </small></div>
+  <div class="right"><nav class="tabs" aria-label="Vues"><a href="#formulaire" id="t-form">Formulaire patient</a><a href="#dieteticien" id="t-diet">Vue diététicien</a></nav>
+  <button type="button" class="theme" id="theme">Mode sombre</button></div>
+</header>
+
+<!-- ========== FORMULAIRE ========== -->
+<main id="v-form">
+<h1>Fiche d'évaluation nutritionnelle</h1>
+<p class="lead">Mêmes rubriques que la fiche papier. Les champs marqués * sont obligatoires pour enregistrer.</p>
+<div class="banner"><span id="ex-note">Fiche d'exemple préremplie : Hedi Mansour (patient fictif).</span><button type="button" id="btn-new">Nouveau patient</button></div>
+<form id="f" novalidate>
+<fieldset><legend>1. Patient</legend><div class="grid">
+  <label class="f span2">Nom complet *<input id="name" autocomplete="off"></label>
+  <label class="f">Date de naissance *<input id="dob" type="date"></label>
+  <label class="f">N° de dossier *<input id="file" autocomplete="off" placeholder="ZFC-0000"></label>
+  <label class="f">Vit avec<input id="lives"></label>
+  <label class="f">Date de la visite *<input id="visit" type="date"></label>
+</div></fieldset>
+
+<fieldset><legend>2. Corps</legend><div class="grid">
+  <label class="f">Taille (cm) *<input id="height" type="number" inputmode="decimal" min="100" max="230"></label>
+  <label class="f">Poids aujourd'hui (kg) *<input id="wNow" type="number" inputmode="decimal" min="20" max="250" step="0.1"></label>
+  <label class="f">Poids il y a 6 mois (kg)<input id="w6" type="number" inputmode="decimal" min="20" max="250" step="0.1"></label>
+  <fieldset class="q"><span>Perte de poids non voulue ?</span><div class="seg" role="radiogroup" aria-label="Perte de poids non voulue">
+    <label><input type="radio" name="unplanned" value="yes"><span>Oui</span></label><label><input type="radio" name="unplanned" value="no"><span>Non</span></label></div></fieldset>
+</div></fieldset>
+
+<fieldset><legend>3. Alimentation</legend><div class="grid">
+  <label class="f">Repas par jour<input id="meals" type="number" inputmode="numeric" min="0" max="8"></label>
+  <fieldset class="q"><span>Appétit</span><div class="seg" role="radiogroup" aria-label="Appétit">
+    <label><input type="radio" name="appetite" value="normal"><span>Normal</span></label><label><input type="radio" name="appetite" value="less"><span>Moins qu'avant</span></label></div></fieldset>
+  <div class="span2"><span class="hint" style="display:block;margin-bottom:6px;font-weight:500;font-size:16px;color:var(--fg)">Aliments riches en protéines, nombre de fois par semaine</span>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">
+    <label class="f">Œufs<input id="eggs" type="number" inputmode="numeric" min="0" max="21"></label>
+    <label class="f">Viande<input id="meat" type="number" inputmode="numeric" min="0" max="21"></label>
+    <label class="f">Poisson<input id="fish" type="number" inputmode="numeric" min="0" max="21"></label>
+    <label class="f">Lentilles / haricots<input id="legumes" type="number" inputmode="numeric" min="0" max="21"></label></div></div>
+  <label class="f">Produits laitiers par jour (portions)<input id="dairy" type="number" inputmode="numeric" min="0" max="10"><span class="hint">1 yaourt = 1 portion</span></label>
+  <label class="f">Eau par jour (verres)<input id="water" type="number" inputmode="numeric" min="0" max="20"></label>
+  <fieldset class="q"><span>Difficultés à mâcher ?</span><div class="seg" role="radiogroup" aria-label="Difficultés à mâcher">
+    <label><input type="radio" name="chew" value="yes"><span>Oui</span></label><label><input type="radio" name="chew" value="no"><span>Non</span></label></div></fieldset>
+  <label class="f" id="chewWrap">Précisez<input id="chewNote"></label>
+  <label class="f span2">Compléments alimentaires<input id="supp"></label>
+</div></fieldset>
+
+<fieldset><legend>4. Activité et santé</legend><div class="grid">
+  <label class="f span2">Marche<input id="walking"></label>
+  <fieldset class="q"><span>Chute dans les 6 derniers mois ?</span><div class="seg" role="radiogroup" aria-label="Chute dans les 6 derniers mois">
+    <label><input type="radio" name="fall" value="yes"><span>Oui</span></label><label><input type="radio" name="fall" value="no"><span>Non</span></label></div></fieldset>
+  <label class="f" id="fallWrap">Nombre de chutes<input id="fallCount" type="number" inputmode="numeric" min="1" max="20"></label>
+  <fieldset class="q"><span>Utilise une semelle connectée ?</span><div class="seg" role="radiogroup" aria-label="Semelle connectée">
+    <label><input type="radio" name="insole" value="yes"><span>Oui</span></label><label><input type="radio" name="insole" value="no"><span>Non</span></label></div></fieldset>
+  <label class="f span2">Médicaments<input id="meds"></label>
+  <label class="f">Temps dehors en journée<select id="outside"><option value="">Choisir…</option><option value="rare">Sort rarement</option><option value="lt30">Moins de 30 min par jour</option><option value="ge30">30 min ou plus par jour</option></select></label>
+</div></fieldset>
+
+<div class="actions"><button type="submit" class="primary" id="btn-save">Enregistrer la fiche</button><span class="msg" id="msg" role="status" aria-live="polite"></span></div>
+</form>
+</main>
+
+<!-- ========== VUE DIÉTÉTICIEN ========== -->
+<main id="v-diet" hidden>
+<div class="pick"><label class="f" style="min-width:240px">Patient<select id="pick"></select></label></div>
+<div id="diet-body"></div>
+</main>
+</div>
+
+<script src="steps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
